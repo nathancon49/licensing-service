@@ -2,25 +2,30 @@ package com.thoughtmechanix.licenses.controllers;
 
 import com.thoughtmechanix.licenses.model.License;
 import com.thoughtmechanix.licenses.services.LicenseService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @RestController
-@RequestMapping(value="v1/organizations/{organizationId}/licenses")
+@RequestMapping("v1/organizations/{organizationId}/licenses")
 public class LicenseServiceController {
-    @Autowired
-    private LicenseService licenseService;
 
-    @RequestMapping(value="/{licenseId}",method = RequestMethod.GET)
+    private final LicenseService licenseService;
+
+    public LicenseServiceController(LicenseService licenseService) {
+        this.licenseService = licenseService;
+    }
+
+    @GetMapping("/{licenseId}")
     public License getLicenses( @PathVariable("organizationId") String organizationId,
                                 @PathVariable("licenseId") String licenseId) {
 
-        //return licenseService.getLicense(licenseId);
         return new License()
             .withId(licenseId)
             .withOrganizationId(organizationId)
@@ -28,19 +33,19 @@ public class LicenseServiceController {
             .withLicenseType("Seat");
     }
 
-    @RequestMapping(value="{licenseId}",method = RequestMethod.PUT)
+    @PutMapping("{licenseId}")
     public String updateLicenses( @PathVariable("licenseId") String licenseId) {
-        return String.format("This is the put");
+        return "This is the put";
     }
 
-    @RequestMapping(value="{licenseId}",method = RequestMethod.POST)
+    @PostMapping("{licenseId}")
     public String saveLicenses( @PathVariable("licenseId") String licenseId) {
-        return String.format("This is the post");
+        return "This is the post";
     }
 
-    @RequestMapping(value="{licenseId}",method = RequestMethod.DELETE)
+    @DeleteMapping("{licenseId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public String deleteLicenses( @PathVariable("licenseId") String licenseId) {
-        return String.format("This is the Delete");
+        return "This is the Delete";
     }
 }
