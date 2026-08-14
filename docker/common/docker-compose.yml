@@ -1,4 +1,3 @@
-version: '2'
 services:
   licensingservice:
       image: johncarnell/tmx-licensing-service:chapter2
